@@ -20,16 +20,16 @@ vector<vector<char>> readCharMatrix(bool debug)
 
 vector<int> readIntVector(bool debug)
 {
-	char c;
+	string line;
 	vector<int> vec;
 
 	ios::sync_with_stdio(false);
 	cin.tie(0);
 	cout.tie(0);
 
-	while (cin >> c)
+	while (getline(cin, line))
 	{
-		vec.push_back(c - '0');
+		vec.push_back(stoi(line));
 	}
 
 	printVector(vec, debug);

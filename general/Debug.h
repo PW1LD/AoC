@@ -43,3 +43,4 @@ void printMatrix(vector<vector<char>> matrix, bool debug = true, string delimete
 void printMatrix(vector<vector<int>> matrix, bool debug = true, string delimeter = ",");
 void printVector(vector<char> vec, bool debug = true, string delimeter = "");
 void printVector(vector<int> vec, bool debug = true, string delimeter = ",");
+void printVector(vector<pair<int, int>> vec, bool debug = true, string delimeter = ",");
