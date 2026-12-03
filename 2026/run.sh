@@ -20,8 +20,18 @@ fi
 if [ "$REALDATA" != "test" ]; then
     echo "Real"
     ./"$FILENAME" < "input/$FILENAME.txt"
+    echo
 fi
 
-# Run test input
-echo "Test"
-./"$FILENAME" < "input/${FILENAME}_test.txt"
+# Run input/<FILENAME>_test.txt and input/<FILENAME>_test_*.txt unless "real" was specified
+if [ "$REALDATA" != "real" ]; then
+    echo "Test"
+    shopt -s nullglob
+    for TESTFILE in input/"${FILENAME}"_test.txt input/"${FILENAME}"_test_*.txt; do
+        [ -f "$TESTFILE" ] || continue
+        echo "-- $TESTFILE"
+        ./"$FILENAME" < "$TESTFILE"
+        echo
+    done
+    shopt -u nullglob
+fi
