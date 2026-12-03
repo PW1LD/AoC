@@ -1,11 +1,9 @@
 #include <vector>
 #include <algorithm>
-#include <deque>
 #include <climits>
 
 #include "General.h"
 #include "Debug.h"
-#include <queue>
 
 void updateMostFrequent(std::vector<pair<int, int>>& mostFrequent, int current, int count, int size);
 
