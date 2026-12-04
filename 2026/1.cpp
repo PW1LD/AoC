@@ -8,7 +8,8 @@
 void updateMostFrequent(std::vector<pair<int, int>>& mostFrequent, int current, int count, int size);
 
 
-int main() {
+int main() 
+{
     bool debug = false;
 
     int size = 3;
