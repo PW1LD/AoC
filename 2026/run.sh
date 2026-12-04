@@ -19,17 +19,21 @@ fi
 # Run real input unless "test" was specified
 if [ "$REALDATA" != "test" ]; then
     echo "Real"
-    ./"$FILENAME" < "input/$FILENAME.txt"
+    ./"$FILENAME" < "input/$FILENAME/$FILENAME.txt"
     echo
 fi
 
-# Run input/<FILENAME>_test.txt and input/<FILENAME>_test_*.txt unless "real" was specified
+# Run input/<FILENAME>/<FILENAME>_test.txt and input/<FILENAME>/<FILENAME>_test_*.txt unless "real" was specified
 if [ "$REALDATA" != "real" ]; then
     echo "Test"
     shopt -s nullglob
-    for TESTFILE in input/"${FILENAME}"_test.txt input/"${FILENAME}"_test_*.txt; do
+    for TESTFILE in input/"$FILENAME"/"${FILENAME}"_test.txt input/"$FILENAME"/"${FILENAME}"_test_*.txt; do
         [ -f "$TESTFILE" ] || continue
         echo "-- $TESTFILE"
+        cat "$TESTFILE"
+        echo
+        echo "--------------------------------------------------------------------------------------------------------"
+        echo
         ./"$FILENAME" < "$TESTFILE"
         echo
     done
