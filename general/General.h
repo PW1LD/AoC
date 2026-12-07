@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <map>
 #include <string>
 
 #include "Debug.h"
@@ -11,6 +12,7 @@ using namespace std;
 
 // input
 vector<vector<char>> readCharMatrix(bool debug = false);
+vector<vector<int>> readCharToIntMatrix(const std::map<char, int> charToIntMap, bool debug = false);
 vector<int> readIntVector(bool debug = false);
 
 

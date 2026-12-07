@@ -18,6 +18,29 @@ vector<vector<char>> readCharMatrix(bool debug)
 	return matrix;
 }
 
+vector<vector<int>> readCharToIntMatrix(std::map<char, int> charToIntMap, bool debug)
+{
+	string line;
+	vector<vector<int>> matrix;
+
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cout.tie(0);
+
+	while (getline(cin, line))
+	{
+		vector<int> row;
+		for (char c : line)
+		{
+			row.push_back(charToIntMap[c]);
+		}
+		matrix.push_back(row);
+	}
+	printMatrix(matrix, debug);
+
+	return matrix;
+}
+
 vector<int> readIntVector(bool debug)
 {
 	string line;
