@@ -3,7 +3,7 @@
 #include "General.h"
 #include "Debug.h"
 
-const bool DEBUG = true;
+const bool DEBUG = false;
 
 const std::map<char, int> COLOURS = {
     {'?', 0},
@@ -47,7 +47,37 @@ int main()
         totalCount += mod;
     }
 
-    std::cout << totalCount << std::endl;
+    std::cout << "Part 1: " << totalCount << std::endl;
+
+    bool smallestFound = false;
+    int mod = 1;
+    while (!smallestFound)
+    {
+        int rowIndex = 0;
+        smallestFound = true;
+        std::vector<int> mods(mod, 0);
+        DebugStream(DEBUG) << "Trying mod: " << mod << std::endl;
+        for (const auto &row : barcodes)
+        {
+            for (unsigned i = 0; i < row.size(); i++)
+            {
+                if (row[i] == 0)
+                    continue;
+
+                if (mods[(i + rowIndex) % mod] != 0 && mods[(i + rowIndex) % mod] != row[i])
+                {
+                    smallestFound = false;
+                    mod++;
+                    break;
+                }
+                mods[(i + rowIndex) % mod] = row[i];
+            }
+            rowIndex += row.size();
+            if (!smallestFound)
+                break;
+        }
+    }
+    std::cout << "Part 2: " << mod << std::endl;
 
     return 0;
 }
