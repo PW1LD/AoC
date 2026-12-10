@@ -61,6 +61,14 @@ vector<int> readIntVector(bool debug)
 
 }
 
+int append(int current, int value)
+{
+    if (current == 0)
+        return value;
+
+    return std::stoi(std::to_string(current) + std::to_string(value));
+}
+
 long long artithmeticSum(long long start, long long stop, long long increment, bool debug)
 {
 	long long sum, n;

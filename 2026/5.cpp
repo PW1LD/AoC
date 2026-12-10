@@ -10,7 +10,6 @@ const bool DEBUG = true;
 
 void readInput(std::vector<char>& operation, std::vector<std::pair<int, int>>& parameters);
 int operationResult(char op, int current, int a, int b);
-int append(int current, int value);
 
 
 int main() 
@@ -175,12 +174,4 @@ int operationResult(char op, int current, int a, int b)
     default:
         return current;
     }
-}
-
-int append(int current, int value)
-{
-    if (current == 0)
-        return value;
-
-    return std::stoi(std::to_string(current) + std::to_string(value));
 }
