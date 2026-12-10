@@ -1,10 +1,11 @@
 #include <iostream>
 #include <cmath>
+#include <set>
 
 #include "Debug.h"
 #include "General.h"
 
-const bool DEBUG = true;
+const bool DEBUG = false;
 
 // operations
 
@@ -16,8 +17,9 @@ int main()
 {
     std::vector<char> operation;
     std::vector<std::pair<int, int>> parameters;
-    std::map<int, int> availableTime;
-    std::vector<int> fourDigits(1, 0);
+    std::set<int> availableTime, fourDigits;
+
+    fourDigits.insert(0);
 
     int a = 0, b, sum = 0;
 
@@ -25,28 +27,28 @@ int main()
     printVector(operation, DEBUG, ",");
     printVector(parameters, DEBUG, ",");
 
-    availableTime[0] = 1;
+    availableTime.insert(0);
 
     for (unsigned int i = 0; i < operation.size(); i++)
     {
         a = operationResult(operation[i], 0, parameters[i].first, parameters[i].second);
-        availableTime[a] = 1;
+        availableTime.insert(a);
         for (unsigned int j = 0; j < operation.size(); j++)
         {
             b = operationResult(operation[j], a, parameters[j].first, parameters[j].second);
-            availableTime[b] = 1;
+            availableTime.insert(b);
             for (unsigned int k = 0; k < operation.size(); k++)
             {
-                availableTime[operationResult(operation[k], b, parameters[k].first, parameters[k].second)] = 1;
+                availableTime.insert(operationResult(operation[k], b, parameters[k].first, parameters[k].second));
             }
         }
     }
 
-    std::map<int, int>::iterator it;
+    std::set<int>::iterator it;
     for (it = availableTime.begin(); it != availableTime.end(); ++it)
     {
-        DebugStream(DEBUG) << it->first << std::endl;
-        sum += it->first;
+        DebugStream(DEBUG) << *it << std::endl;
+        sum += *it;
     }
     std::cout << "Part 1: " << sum << std::endl;
 
@@ -59,22 +61,22 @@ int main()
         {
         for (unsigned int i = 0; i < operation.size(); i++)
         {
-            DebugStream(DEBUG) << "Current available time: " << it->first << std::endl;
-            a = operationResult(operation[i], it->first, parameters[i].first, parameters[i].second);
+            DebugStream(DEBUG) << "Current available time: " << *it << std::endl;
+            a = operationResult(operation[i], *it, parameters[i].first, parameters[i].second);
             if (a < 10000 && availableTime.find(a) == availableTime.end())
-                fourDigits.push_back(a);
+                fourDigits.insert(a);
         }
         }
 
-        for (unsigned int i = 0; i < fourDigits.size(); i++)
+        for (auto it = fourDigits.begin(); it != fourDigits.end(); ++it)
         {
-            availableTime[fourDigits[i]] = 1;
+            availableTime.insert(*it);
         }
     }
         for (it = availableTime.begin(); it != availableTime.end(); ++it)
     {
-        DebugStream(DEBUG) << it->first << std::endl;
-        sum += it->first;
+        DebugStream(DEBUG) << *it << std::endl;
+        sum += *it;
     }
     std::cout << "Part 2: " << sum << std::endl;
 
