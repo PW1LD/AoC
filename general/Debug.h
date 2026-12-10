@@ -4,6 +4,8 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <map>
+#include <set>
 
 using namespace std;
 
@@ -39,8 +41,14 @@ public:
     }
 };
 
+
+void printMap(const map<int, vector<int>>& m, bool debug = true);
+
+void printSet(const set<int>& s, bool debug = true);
+
 void printMatrix(vector<vector<char>> matrix, bool debug = true, string delimeter = "");
 void printMatrix(vector<vector<int>> matrix, bool debug = true, string delimeter = ",");
+
 void printVector(vector<char> vec, bool debug = true, string delimeter = "");
 void printVector(vector<int> vec, bool debug = true, string delimeter = ",");
 void printVector(vector<pair<int, int>> vec, bool debug = true, string delimeter = ",");

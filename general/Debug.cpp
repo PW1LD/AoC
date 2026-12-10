@@ -2,6 +2,24 @@
 
 using namespace std;
 
+void printMap(const map<int, vector<int>>& m, bool debug) {
+    if (!debug) return;
+    for (const auto& [key, values] : m) {
+        cout << key << ": ";
+        printVector(values, debug);
+		cout << "\033[1A\r";
+    }
+	cout << endl;
+}
+
+void printSet(const set<int>& s, bool debug) {
+    if (!debug) return;
+    for (const auto& value : s) {
+        cout << value << " ";
+    }
+    cout << endl;
+}
+
 void printMatrix(vector<vector<char>> matrix, bool debug, string delimeter)
 {
 	if (debug)
