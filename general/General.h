@@ -16,6 +16,7 @@ vector<vector<int>> readCharToIntMatrix(const std::map<char, int> charToIntMap, 
 vector<int> readIntVector(bool debug = false);
 
 int append(int current, int value);
+std::vector<std::string> split(const std::string& str, char delimiter);
 
 
 // math

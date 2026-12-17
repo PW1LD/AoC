@@ -69,6 +69,18 @@ int append(int current, int value)
     return std::stoi(std::to_string(current) + std::to_string(value));
 }
 
+std::vector<std::string> split(const std::string& str, char delimiter)
+{
+    std::vector<std::string> tokens;
+    std::string token;
+    std::istringstream tokenStream(str);
+    while (std::getline(tokenStream, token, delimiter))
+    {
+        tokens.push_back(token);
+    }
+    return tokens;
+}
+
 long long artithmeticSum(long long start, long long stop, long long increment, bool debug)
 {
 	long long sum, n;

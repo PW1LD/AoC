@@ -107,3 +107,19 @@ void printVector(vector<pair<int, int>> vec, bool debug, string delimeter)
 		cout << endl << endl;
 	}
 }
+
+void printVector(vector<string> vec, bool debug, string delimeter)
+{
+	if (debug)
+	{
+		for (auto it = vec.begin(); it != vec.end(); ++it)
+		{
+			cout << *it << delimeter;
+		}
+		if (delimeter.size())
+		{
+			cout << "\b \b";
+		}
+		cout << endl << endl;
+	}
+}
